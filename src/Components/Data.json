@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "image": "/img/menu/1.jpg",
+      "category": "burgers",
+      "name": "Classic Burger",
+      "description": "Double smashed patty, cheddar, caramelized onions, pickles & special sauce",
+      "oldprice": 499,
+      "newprice": 299,
+      "rating": 3.8,
+      "status": "Available",
+      "aos": "fade-up"
+    },
+    {
+      "id": 2,
+      "image": "https://i.pinimg.com/1200x/a0/8e/82/a08e8257e207b2ef3966a27bf88bf5c1.jpg",
+      "category": "burgers",
+      "name": "Grilled Chicken Burger",
+      "description": "Burger therapy in progress 🍔✨",
+      "oldprice": 559,
+      "newprice": 349,
+      "rating": 4.5,
+      "status": "Available",
+      "aos": "fade-up"
+    },
+    {
+      "id": 3,
+      "image": "/img/menu/2.jpg",
+      "category": "pizza",
+      "name": "Margherita Royale",
+      "description": "San Marzano tomatoes, buffalo mozzarella, basil & truffle oil on sourdough",
+      "oldprice": 521,
+      "newprice": 451,
+      "rating": 3.5,
+      "status": "Out of Stock",
+      "aos": "fade-up"
+    },
+    {
+      "id": 4,
+      "image": "https://i.pinimg.com/736x/3e/c9/fe/3ec9fe32c6217014789b5f42e2343f47.jpg",
+      "category": "pizza",
+      "name": "Cheesy Pizza Slice Pull 🍕 | Melted Cheese",
+      "description": "Craving something cheesy? 🤤 This ultra-realistic pizza slice.",
+      "oldprice": 344,
+      "newprice": 249,
+      "rating": 4.6,
+      "status": "Available",
+      "aos": "fade-up"
+    },
+    {
+      "id": 5,
+      "image": "/img/menu/3.jpg",
+      "category": "chicken",
+      "name": "Nashville Hot Chicken",
+      "description": "Crispy fried chicken in fiery Nashville spice blend with honey drizzle.",
+      "oldprice": 799,
+      "newprice": 499,
+      "rating": 4.1,
+      "status": "Available",
+      "aos": "fade-up"
+    },
+    {
+      "id": 6,
+      "image": "https://i.pinimg.com/736x/52/1a/01/521a01d28f8bc09a8042ee20a0f6451c.jpg",
+      "category": "chicken",
+      "name": "Tandoori Chicken",
+      "description": "Restaurant-style smoky grilled tandoori chicken.",
+      "oldprice": 859,
+      "newprice": 649,
+      "rating": 4.8,
+      "status": "Out of Stock",
+      "aos": "fade-up"
+    },
+    {
+      "id": 7,
+      "image": "/img/menu/4.jpg",
+      "category": "wraps",
+      "name": "Loaded Fajita Wrap",
+      "description": "Grilled chicken, peppers, sour cream & guacamole in a warm tortilla.",
+      "oldprice": null,
+      "newprice": 579,
+      "rating": 3.6,
+      "status": "Available",
+      "aos": "fade-up"
+    },
+    {
+      "id": 8,
+      "image": "https://i.pinimg.com/1200x/f0/e0/98/f0e098e7069811176a0c44df7d582965.jpg",
+      "category": "wraps",
+      "name": "Green Goddess Chicken Wrap",
+      "description": "Healthy chicken ranch wrap perfect for lunch or dinner.",
+      "oldprice": null,
+      "newprice": 899,
+      "rating": 4.4,
+      "status": "Available",
+      "aos": "fade-up"
+    },
+    {
+      "id": 9,
+      "image": "/img/menu/5.jpg",
+      "category": "desserts",
+      "name": "Nutella Lava Cake",
+      "description": "Molten chocolate cake with Nutella center, vanilla ice cream & caramel.",
+      "oldprice": null,
+      "newprice": 199,
+      "rating": 3.9,
+      "status": "Out of Stock",
+      "aos": "fade-up"
+    },
+    {
+      "id": 10,
+      "image": "https://i.pinimg.com/1200x/d4/de/ec/d4deec9a0729aa2ae74c7ff1f2209bd5.jpg",
+      "category": "desserts",
+      "name": "Mango Shake",
+      "description": "Creamy mango smoothie made with fresh mango and yogurt.",
+      "oldprice": null,
+      "newprice": 399,
+      "rating": 4.5,
+      "status": "Available",
+      "aos": "fade-up"
+    },
+    {
+      "id": 11,
+      "image": "/img/menu/6.jpg",
+      "category": "pasta",
+      "name": "Truffle Mushroom Pasta",
+      "description": "Al dente tagliatelle with wild mushrooms, black truffle, parmesan & thyme.",
+      "oldprice": null,
+      "newprice": 699,
+      "rating": 4.9,
+      "status": "Available",
+      "aos": "fade-up"
+    },
+    {
+      "id": 12,
+      "image": "https://i.pinimg.com/1200x/62/33/52/623352863c8dedd8e7c8ab1e763ca661.jpg",
+      "category": "pasta",
+      "name": "Roasted Red Pepper Pasta",
+      "description": "Creamy roasted red pepper pasta with rich Italian flavors.",
+      "oldprice": null,
+      "newprice": 476,
+      "rating": 4.2,
+      "status": "Out of Stock",
+      "aos": "fade-up"
+    }
+  ]
+}

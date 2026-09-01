@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+.card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.card img {
+    display: block;
+}
