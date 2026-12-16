@@ -96,7 +96,7 @@ const Category = ({ category, setCategory }) => {
                             <div className="aspect-square bg-gray-100">
                                 {cat.image_url ? (
                                     <img
-                                        src={`${IMG_URL}/${cat.image_url}`}
+                                        src={`${IMG_URL}${cat.image_url}`}
                                         alt={cat.name}
                                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                     />

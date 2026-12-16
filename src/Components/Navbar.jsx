@@ -2,13 +2,12 @@ import React, { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom';
 import { ShoppingCart } from 'lucide-react'
 import { useSelector } from 'react-redux';
-const Navbar = () => {
-    
-    const [searchOpen, setSearchOpen] = useState(false);
 
+const Navbar = () => {
+    const [searchOpen, setSearchOpen] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
     const [sticky, setSticky] = useState(false);
     const cartItems = useSelector(state => state.cart?.items || []);
-
 
     useEffect(() => {
         const handleScroll = () => {
@@ -16,16 +15,18 @@ const Navbar = () => {
         };
 
         window.addEventListener("scroll", handleScroll);
-
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    const closeMenu = () => setMenuOpen(false);
+
     return (
         <div>
             <nav
                 id="nav"
                 className={`navbar mt-4 navbar-expand-lg ${sticky ? "sticky-nav" : ""}`}>
                 <div className="container">
-                    <Link className="navbar-brand" to="/">
+                    <Link className="navbar-brand" to="/" onClick={closeMenu}>
                         <div className="blogo">
                             <div className="bico"><i className="fas fa-utensils" /></div>
                             <div>
@@ -34,64 +35,70 @@ const Navbar = () => {
                             </div>
                         </div>
                     </Link>
-                    <button className="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
-                        <i className="fas fa-bars" style={{ color: 'var(--primary)', fontSize: '1.35rem' }} />
-                    </button>
-                    <div className="navbar-collapse show" id="navmenu">
 
+                    <button
+                        className="navbar-toggler border-0"
+                        type="button"
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        aria-expanded={menuOpen}
+                        aria-label="Toggle navigation"
+                    >
+                        <i className={menuOpen ? "fas fa-times" : "fas fa-bars"} style={{ color: 'var(--primary)', fontSize: '1.35rem' }} />
+                    </button>
+
+                    <div className={`collapse navbar-collapse ${menuOpen ? "show" : ""}`} id="navmenu">
                         <ul className="navbar-nav mx-auto">
                             <li className="nav-item">
-                                <NavLink className="nav-link" to="/">
+                                <NavLink className="nav-link" to="/" onClick={closeMenu}>
                                     Home
                                 </NavLink>
                             </li>
 
                             <li className="nav-item">
-                                <NavLink className="nav-link" to="/about">
+                                <NavLink className="nav-link" to="/about" onClick={closeMenu}>
                                     About
                                 </NavLink>
                             </li>
 
                             <li className="nav-item">
-                                <NavLink className="nav-link" to="/menu">
+                                <NavLink className="nav-link" to="/menu" onClick={closeMenu}>
                                     Menu
                                 </NavLink>
                             </li>
 
                             <li className="nav-item">
-                                <NavLink className="nav-link" to="/chefs">
+                                <NavLink className="nav-link" to="/chefs" onClick={closeMenu}>
                                     Chefs
                                 </NavLink>
                             </li>
 
                             <li className="nav-item">
-                                <NavLink className="nav-link" to="/reservation">
+                                <NavLink className="nav-link" to="/reservation" onClick={closeMenu}>
                                     Reservation
                                 </NavLink>
                             </li>
 
                             <li className="nav-item">
-                                <NavLink className="nav-link" to="/testimonials">
+                                <NavLink className="nav-link" to="/testimonials" onClick={closeMenu}>
                                     Reviews
                                 </NavLink>
                             </li>
 
                             <li className="nav-item">
-                                <NavLink className="nav-link" to="/contact">
+                                <NavLink className="nav-link" to="/contact" onClick={closeMenu}>
                                     Contact
                                 </NavLink>
                             </li>
                         </ul>
-                        <div className="d-flex align-items-center gap-3">
 
+                        <div className="d-flex align-items-center gap-3 mt-3 mt-lg-0">
                             {/* Cart Icon */}
                             <Link
                                 to="/cart"
                                 className="position-relative text-dark text-decoration-none"
+                                onClick={closeMenu}
                             >
                                 <ShoppingCart size={24} />
-
-                                {/* Cart Count */}
                                 <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                                     {cartItems.length}
                                 </span>
@@ -102,7 +109,10 @@ const Navbar = () => {
                                 type="button"
                                 id="navSearchBtn"
                                 className="btn border-0"
-                                onClick={() => setSearchOpen(true)}
+                                onClick={() => {
+                                    closeMenu();
+                                    setSearchOpen(true);
+                                }}
                             >
                                 <i className="fas fa-search"></i>
                             </button>
@@ -111,15 +121,16 @@ const Navbar = () => {
                             <Link
                                 to="/menu"
                                 className="btn btn-warning rounded-pill px-4 py-2 fw-semibold d-flex align-items-center gap-2"
+                                onClick={closeMenu}
                             >
                                 <i className="fas fa-shopping-bag"></i>
                                 <span>Order Now</span>
                             </Link>
-
                         </div>
                     </div>
                 </div>
             </nav>
+
             <div
                 id="searchOv"
                 style={{ display: searchOpen ? "flex" : "none" }}
@@ -142,34 +153,26 @@ const Navbar = () => {
                         </button>
                     </div>
                     <div className="sovcats">
-
                         <Link style={{ textDecoration: "none" }} to="/menu?category=all" className="sovcat active" onClick={() => setSearchOpen(false)}>
-                            <img src="/img/menu/1.jpg" alt />All Items
+                            <img src="/img/menu/1.jpg" alt="" />All Items
                         </Link>
-
-                        <Link style={{ textDecoration: "none" }}
-                            to="/menu?category=burgers"
-                            className="sovcat active"
-                            onClick={() => setSearchOpen(false)}
-                        >
-                            <img src="/img/menu/1.jpg" alt="" />
-                            Burgers
+                        <Link style={{ textDecoration: "none" }} to="/menu?category=burgers" className="sovcat active" onClick={() => setSearchOpen(false)}>
+                            <img src="/img/menu/1.jpg" alt="" />Burgers
                         </Link>
-
                         <Link style={{ textDecoration: "none" }} to="/menu?category=pizza" className="sovcat" onClick={() => setSearchOpen(false)}>
-                            <img src="/img/menu/2.jpg" alt />Pizza
+                            <img src="/img/menu/2.jpg" alt="" />Pizza
                         </Link>
                         <Link style={{ textDecoration: "none" }} to="/menu?category=chicken" className="sovcat" onClick={() => setSearchOpen(false)}>
-                            <img src="/img/menu/3.jpg" alt />Chicken
+                            <img src="/img/menu/3.jpg" alt="" />Chicken
                         </Link>
                         <Link style={{ textDecoration: "none" }} to="/menu?category=wraps" className="sovcat" onClick={() => setSearchOpen(false)}>
-                            <img src="/img/menu/4.jpg" alt />Wraps
+                            <img src="/img/menu/4.jpg" alt="" />Wraps
                         </Link>
                         <Link style={{ textDecoration: "none" }} to="/menu?category=pasta" className="sovcat" onClick={() => setSearchOpen(false)}>
-                            <img src="/img/menu/5.jpg" alt />Pasta
+                            <img src="/img/menu/5.jpg" alt="" />Pasta
                         </Link>
                         <Link style={{ textDecoration: "none" }} to="/menu?category=desserts" className="sovcat" onClick={() => setSearchOpen(false)}>
-                            <img src="/img/menu/6.jpg" alt />Desserts
+                            <img src="/img/menu/6.jpg" alt="" />Desserts
                         </Link>
                     </div>
                     <div className="sovtrend">
@@ -184,7 +187,6 @@ const Navbar = () => {
                 </div>
             </div>
         </div>
-
     )
 }
 
