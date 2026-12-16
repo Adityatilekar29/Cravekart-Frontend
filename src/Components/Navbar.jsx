@@ -50,8 +50,9 @@ const Navbar = () => {
                         />
                     </button>
 
+                    {/* फक्त तुझ्या कस्टम CSS चा 'show' क्लास वापरला आहे */}
                     <div
-                        className={`navbar-collapse ${menuOpen ? "d-block" : "d-none d-lg-flex"}`}
+                        className={`navbar-collapse ${menuOpen ? "show" : ""}`}
                         id="navmenu"
                     >
                         <ul className="navbar-nav mx-auto">
