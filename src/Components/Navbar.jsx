@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ShoppingCart } from 'lucide-react'
+import { ShoppingCart } from 'lucide-react';
 import { useSelector } from 'react-redux';
 
 const Navbar = () => {
@@ -24,7 +24,8 @@ const Navbar = () => {
         <div>
             <nav
                 id="nav"
-                className={`navbar mt-4 navbar-expand-lg ${sticky ? "sticky-nav" : ""}`}>
+                className={`navbar mt-4 navbar-expand-lg ${sticky ? "sticky-nav" : ""}`}
+            >
                 <div className="container">
                     <Link className="navbar-brand" to="/" onClick={closeMenu}>
                         <div className="blogo">
@@ -43,10 +44,16 @@ const Navbar = () => {
                         aria-expanded={menuOpen}
                         aria-label="Toggle navigation"
                     >
-                        <i className={menuOpen ? "fas fa-times" : "fas fa-bars"} style={{ color: 'var(--primary)', fontSize: '1.35rem' }} />
+                        <i
+                            className={menuOpen ? "fas fa-times" : "fas fa-bars"}
+                            style={{ color: 'var(--primary)', fontSize: '1.35rem' }}
+                        />
                     </button>
 
-                    <div className={`collapse navbar-collapse ${menuOpen ? "show" : ""}`} id="navmenu">
+                    <div
+                        className={`navbar-collapse ${menuOpen ? "d-block" : "d-none d-lg-flex"}`}
+                        id="navmenu"
+                    >
                         <ul className="navbar-nav mx-auto">
                             <li className="nav-item">
                                 <NavLink className="nav-link" to="/" onClick={closeMenu}>
@@ -144,39 +151,79 @@ const Navbar = () => {
                 <div className="sovbox p-5">
                     <h4>What are you craving today?</h4>
                     <div className="sovinput">
-                        <input type="text" id="searchInput" placeholder="Search burgers, pizza, chicken..." autoComplete="off" />
-                        <button
-                            type="button"
-                            className="btn border-0"
-                        >
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search burgers, pizza, chicken..."
+                            autoComplete="off"
+                        />
+                        <button type="button" className="btn border-0">
                             <i className="fas fa-search"></i>
                         </button>
                     </div>
                     <div className="sovcats">
-                        <Link style={{ textDecoration: "none" }} to="/menu?category=all" className="sovcat active" onClick={() => setSearchOpen(false)}>
+                        <Link
+                            style={{ textDecoration: "none" }}
+                            to="/menu?category=all"
+                            className="sovcat active"
+                            onClick={() => setSearchOpen(false)}
+                        >
                             <img src="/img/menu/1.jpg" alt="" />All Items
                         </Link>
-                        <Link style={{ textDecoration: "none" }} to="/menu?category=burgers" className="sovcat active" onClick={() => setSearchOpen(false)}>
+                        <Link
+                            style={{ textDecoration: "none" }}
+                            to="/menu?category=burgers"
+                            className="sovcat active"
+                            onClick={() => setSearchOpen(false)}
+                        >
                             <img src="/img/menu/1.jpg" alt="" />Burgers
                         </Link>
-                        <Link style={{ textDecoration: "none" }} to="/menu?category=pizza" className="sovcat" onClick={() => setSearchOpen(false)}>
+                        <Link
+                            style={{ textDecoration: "none" }}
+                            to="/menu?category=pizza"
+                            className="sovcat"
+                            onClick={() => setSearchOpen(false)}
+                        >
                             <img src="/img/menu/2.jpg" alt="" />Pizza
                         </Link>
-                        <Link style={{ textDecoration: "none" }} to="/menu?category=chicken" className="sovcat" onClick={() => setSearchOpen(false)}>
+                        <Link
+                            style={{ textDecoration: "none" }}
+                            to="/menu?category=chicken"
+                            className="sovcat"
+                            onClick={() => setSearchOpen(false)}
+                        >
                             <img src="/img/menu/3.jpg" alt="" />Chicken
                         </Link>
-                        <Link style={{ textDecoration: "none" }} to="/menu?category=wraps" className="sovcat" onClick={() => setSearchOpen(false)}>
+                        <Link
+                            style={{ textDecoration: "none" }}
+                            to="/menu?category=wraps"
+                            className="sovcat"
+                            onClick={() => setSearchOpen(false)}
+                        >
                             <img src="/img/menu/4.jpg" alt="" />Wraps
                         </Link>
-                        <Link style={{ textDecoration: "none" }} to="/menu?category=pasta" className="sovcat" onClick={() => setSearchOpen(false)}>
+                        <Link
+                            style={{ textDecoration: "none" }}
+                            to="/menu?category=pasta"
+                            className="sovcat"
+                            onClick={() => setSearchOpen(false)}
+                        >
                             <img src="/img/menu/5.jpg" alt="" />Pasta
                         </Link>
-                        <Link style={{ textDecoration: "none" }} to="/menu?category=desserts" className="sovcat" onClick={() => setSearchOpen(false)}>
+                        <Link
+                            style={{ textDecoration: "none" }}
+                            to="/menu?category=desserts"
+                            className="sovcat"
+                            onClick={() => setSearchOpen(false)}
+                        >
                             <img src="/img/menu/6.jpg" alt="" />Desserts
                         </Link>
                     </div>
                     <div className="sovtrend">
-                        <p><i className="fas fa-fire me-1" style={{ color: 'var(--secondary)' }} />Trending Searches</p>
+                        <p>
+                            <i className="fas fa-fire me-1" style={{ color: 'var(--secondary)' }} />
+                            Trending Searches
+                        </p>
                         <Link onClick={() => setSearchOpen(false)} to="/menu?category=burger" style={{ textDecoration: "none" }} className="ttag">Smash Burger</Link>
                         <Link onClick={() => setSearchOpen(false)} to="/menu?category=chicken" style={{ textDecoration: "none" }} className="ttag">Nashville Chicken</Link>
                         <Link onClick={() => setSearchOpen(false)} to="/menu?category=pizza" style={{ textDecoration: "none" }} className="ttag">Truffle Pizza</Link>
@@ -187,7 +234,7 @@ const Navbar = () => {
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default Navbar
+export default Navbar;
