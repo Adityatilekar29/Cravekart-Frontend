@@ -84,6 +84,8 @@ const Topbar = () => {
                 display: "flex",
                 alignItems: "center",
                 borderBottom: "1px solid rgba(255,255,255,0.06)",
+                position: "relative",   // <-- हे नवीन जोडले
+                zIndex: 10000,          // <-- Navbar (9999) पेक्षा जास्त
             }}
         >
             <div className="container px-0 p-0">
@@ -328,7 +330,7 @@ const Topbar = () => {
                                             boxShadow:
                                                 "0 15px 40px rgba(0,0,0,0.25)",
                                             overflow: "hidden",
-                                            zIndex: 9999,
+                                            zIndex: 10001, // <-- हे 10001 कर
                                             padding: "6px",
                                         }}
                                     >
