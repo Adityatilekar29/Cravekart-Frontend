@@ -9,30 +9,30 @@
     display: block;
 }
 
-/* नॅव्हबार कायम पांढरा आणि वरती राहण्यासाठी */
+/* Navbar la khalchya hero section sarkha exact cream colour */
 #nav {
-  background-color: #ffffff !important;
-  z-index: 9999 !important;
+    background-color: #FFF8F0 !important;
+    z-index: 9999 !important;
 }
 
-/* मोबाईल व्ह्यूवर नॅव्हबार बंद आणि उघडण्याची अचूक स्टाईल */
+/* Mobile view var open zalyavar pan toch colour */
 @media (max-width: 991px) {
-  #navmenu {
-    display: none;
-    background-color: #ffffff;
-    padding: 15px 0;
-    border-top: 1px solid #f0f0f0;
-  }
+    #navmenu {
+        display: none;
+        background-color: #FFF8F0 !important;
+        padding: 15px 0;
+        border-top: 1px solid #f0e6db;
+    }
 
-  #navmenu.show {
-    display: block !important;
-  }
+    #navmenu.show {
+        display: block !important;
+    }
 }
 
 /* डेस्कटॉप व्ह्यूवर नेहमी आडवा दिसण्यासाठी */
 @media (min-width: 992px) {
-  #navmenu {
-    display: flex !important;
-    align-items: center;
-  }
+    #navmenu {
+        display: flex !important;
+        align-items: center;
+    }
 }
