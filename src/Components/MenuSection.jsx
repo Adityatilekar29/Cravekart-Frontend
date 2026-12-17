@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom'
-import { IMG_URL } from '../Helper/url_helper';
+import { getImageUrl, IMG_URL } from '../Helper/url_helper';
 import { useDispatch, useSelector } from 'react-redux'
 import { addToCart } from '../Features/CartSlice';
 import { addToWishlist, removeWishlist } from '../Features/WishlistSlice';
@@ -111,12 +111,10 @@ const MenuSection = ({ category, setCategory, menu }) => {
                                                 <div className="mimg">
 
                                                     <img
-                                                        src={IMG_URL + item.main_image}
+                                                        src={getImageUrl(item.main_image || item.image)}
                                                         alt={item.foodName}
-                                                        className="w-14 h-14 rounded-lg object-cover mx-auto"
-                                                        onClick={() =>
-                                                            nevigate(`/product/${item._id}`)
-                                                        }
+                                                        className="w-full h-full object-cover"
+                                                        onClick={() => nevigate(`/product/${item._id}`)}
                                                     />
 
                                                     {/* ================= STOCK ================= */}
