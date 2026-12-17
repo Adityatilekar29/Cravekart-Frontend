@@ -25,6 +25,7 @@ const Navbar = () => {
             <nav
                 id="nav"
                 className={`navbar mt-4 navbar-expand-lg ${sticky ? "sticky-nav" : ""}`}
+                style={{ backgroundColor: "#FFF8F0" }}
             >
                 <div className="container">
                     <Link className="navbar-brand" to="/" onClick={closeMenu}>
