@@ -39,33 +39,32 @@ const ChefsSection = () => {
                                 <div className="chcard">
                                     <div className="chimg">
                                         <img src={IMG_URL + "" + item.profile_image} alt="" />
-                                    
+
                                     </div>
                                     <div className="chbody">
 
-    <div className="chnm">
-        {item.first_name} {item.last_name}
-    </div>
+                                        <div className="chnm">
+                                            {item.first_name} {item.last_name}
+                                        </div>
 
-    <div className="chrole">
-        {item.specialty}
-    </div>
+                                        <div className="chrole">
+                                            {item.specialty}
+                                        </div>
 
-    <div
-        className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold ${
-            item.is_active
-                ? "bg-green-100 text-green-700"
-                : "bg-red-100 text-red-700"
-        }`}
-    >
-        {item.is_active ? "Active" : "Inactive"}
-    </div>
+                                        <div
+                                            className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold ${item.is_active
+                                                    ? "bg-green-100 text-green-700"
+                                                    : "bg-red-100 text-red-700"
+                                                }`}
+                                        >
+                                            {item.is_active ? "Active" : "Inactive"}
+                                        </div>
 
-    <div className="chexp">
-        {item.experience_years} years experience
-    </div>
+                                        <div className="chexp">
+                                            {item.experience_years} years experience
+                                        </div>
 
-</div>
+                                    </div>
                                 </div>
                             </div>))}
                     </div>

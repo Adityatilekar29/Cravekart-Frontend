@@ -3,7 +3,7 @@ import { Trash2, Minus, Plus, ShoppingBag, Sparkles } from "lucide-react";
 import Topbar from "../Components/Topbar";
 import Navbar from "../Components/Navbar";
 import { useDispatch, useSelector } from "react-redux";
-import { IMG_URL } from "../Helper/url_helper";
+import { getImageUrl, IMG_URL } from "../Helper/url_helper";
 import { decreaseQty, increaseQty, removeItem } from "../Features/CartSlice";
 import { useNavigate } from "react-router-dom";
 
@@ -49,7 +49,7 @@ const Cart = () => {
                         {cartItems.map((item) => (
                             <div key={item._id} className="flex items-center gap-4 p-4 hover:bg-orange-50/50 transition-colors">
                                 <img
-                                    src={IMG_URL + item.main_image}
+                                    src={getImageUrl(item.main_image || item.image)}
                                     alt={IMG_URL + item.foodName}
                                     className="w-16 h-16 rounded-xl object-cover shadow-md ring-2 ring-white"
                                 />

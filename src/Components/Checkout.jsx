@@ -788,25 +788,6 @@ const Checkout = () => {
                                     </div>
                                 ))}
 
-
-                                {/* COUPON */}
-
-                                <div className="coupon">
-
-                                    <input
-                                        type="text"
-                                        placeholder="Enter promo code"
-                                        className="coupon-input"
-                                    />
-
-                                    <button className="coupon-button">
-                                        <Tag size={12} />
-                                        {" "} Apply
-                                    </button>
-
-                                </div>
-
-
                                 {/* PRICE */}
 
                                 <div className="price-section">

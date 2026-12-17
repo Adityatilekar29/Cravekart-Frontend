@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../Features/CartSlice";
 import Topbar from "../Components/Topbar";
 import Navbar from "../Components/Navbar";
-import { IMG_URL } from "../Helper/url_helper";
+import { getImageUrl, IMG_URL } from "../Helper/url_helper";
 import { removeWishlist } from "../Features/WishlistSlice";
 import { useNavigate } from "react-router-dom";
 
@@ -88,7 +88,7 @@ const Wishlist = () => {
                                         {/* Image */}
                                         <div className="position-relative overflow-hidden rounded-4">
                                             <img
-                                                src={IMG_URL + item.main_image}
+                                                src={getImageUrl(item.main_image || item.image)}
                                                 alt={item.foodName}
                                                 className="w-100"
                                                 style={{ height: "175px", objectFit: "cover" }}
