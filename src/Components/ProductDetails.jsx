@@ -10,12 +10,12 @@ import {
 } from "lucide-react";
 
 import AuthUser from "../Auth/AuthUser";
-import { IMG_URL } from "../Helper/url_helper";
+import { getImageUrl, IMG_URL } from "../Helper/url_helper";
 import { useDispatch } from "react-redux";
 import { addToCart } from "../Features/CartSlice";
 
 const ProductDetails = () => {
-    
+
     const { id } = useParams();
     const navigate = useNavigate();
 
@@ -68,7 +68,7 @@ const ProductDetails = () => {
                 style={{ height: "420px", overflow: "hidden" }}
             >
                 <img
-                    src={IMG_URL + product.main_image}
+                    src={getImageUrl(product.main_image || product.image)}
                     alt={IMG_URL + product.foodName}
                     className="img-fluid w-100"
                     style={{

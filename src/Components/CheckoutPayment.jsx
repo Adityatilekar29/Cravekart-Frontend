@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 
 import { useNavigate, useLocation } from "react-router-dom";
-import { IMG_URL } from "../Helper/url_helper";
+import { getImageUrl, IMG_URL } from "../Helper/url_helper";
 import AuthUser from "../Auth/AuthUser";
 import { clearcart } from '../Features/CartSlice'
 import { useDispatch } from "react-redux";
@@ -578,7 +578,7 @@ export default function CheckoutPayment() {
                                         >
 
                                             <img
-                                                src={IMG_URL + item.main_image}
+                                                src={getImageUrl(item.main_image || item.image)}
                                                 alt={item.foodName}
                                                 className="w-100 h-100 object-fit-cover"
                                             />

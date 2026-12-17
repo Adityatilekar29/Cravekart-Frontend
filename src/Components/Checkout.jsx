@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { IMG_URL } from "../Helper/url_helper";
+import { getImageUrl, IMG_URL } from "../Helper/url_helper";
 import { decreaseQty, increaseQty } from "../Features/CartSlice";
 import AuthUser from "../Auth/AuthUser";
 import { useState } from "react";
@@ -730,7 +730,7 @@ const Checkout = () => {
 
                                         <div className="product-image">
                                             <img
-                                                src={IMG_URL + item.main_image}
+                                                src={getImageUrl(item.main_image || item.image)}
                                                 alt={item.foodName}
                                             />
                                         </div>
